@@ -4,65 +4,29 @@
 Directed by **Prof. Robert Hovden**  
 Materials Science and Engineering · University of Michigan
 
-*Chipping away at the Lonely Runner Conjecture.*
+## Project overview
 
-How far can a runner get from their nearest neighbor on a circular track? This project brings together theorems, proofs, code, and data to study that question one family of speeds at a time.
+Imagine runners starting together on a circular track, each moving at a different constant speed. Divide the track into as many equal arcs as there are runners. The Lonely Runner Conjecture says that each runner has a moment when every other runner is at least one such arc away. With four runners, that means a quarter lap.
 
-## The conjecture
+The theorem bank records discoveries from this directed AI research program. Prof. Hovden sets the mathematical questions and research priorities. AI systems help explore families of speeds, test conjectures, and critically examine proposed results.
 
-Suppose $N \ge 2$ runners start together on a track of circumference one. Each runs at a distinct constant speed. The **Lonely Runner Conjecture** says that every runner has a time when all the others are at least $1/N$ of a lap away, measured along the shorter arc. Each runner may have a different time.
+We plan to release the **theorem statements** soon, followed by the **proofs**. The **code and research handoffs** will follow much later.
 
-Choose one runner as the observer. Subtract that runner’s speed from all the others to get $N-1$ nonzero relative velocities $v_1, \ldots, v_{N-1}$. Write $\lVert x \rVert$ for the distance from $x$ to the nearest integer. The goal is to find a time $t>0$ such that
+## What distinguishes this project
 
-$$
-\min_{1 \le i \le N-1} \lVert v_i t \rVert \ge \frac{1}{N}.
-$$
+Two runners can each experience a moment of loneliness, yet one may spend much longer alone than the other. The project asks **when loneliness occurs, how long it lasts, and which patterns of speeds make it rare**.
 
-## Why the bound is sharp
+For integer speeds, the runners’ positions repeat. This lets us study an entire cycle and distinguish a single instant of loneliness from an interval of time. The project connects that distinction to the arithmetic structure of the speeds, including what changes when individual speeds are removed from a regular sequence.
 
-**Classical example · Consecutive speeds.** For an observer with relative speeds $1,2,\ldots,N-1$, the greatest possible distance to the nearest runner is exactly $1/N$.
+## Discoveries to date
 
-**Proof.** At $t=1/N$ the runners are equally spaced, so the observer attains the bound. To see why no time can do better, place the $N$ points
+These summaries describe four theorems, an extension of Theorem A, and a separate proposition. They concern particular classes of speeds. The full conjecture lies beyond their scope.
 
-$$
-0,\ t,\ 2t,\ \ldots,\ (N-1)t \pmod{1}
-$$
-
-in order around the track. Their $N$ circular gaps sum to one, so some gap is at most $1/N$. Label each point by its speed, starting with zero for the observer. If the endpoints of that gap have labels $i$ and $j$, their separation is also the distance from the observer to the runner with speed $|i-j|$. That speed belongs to our list. The argument still works when points coincide, since the gap is then zero. ∎
-
-The key step is that **every difference of two speeds appears again as a speed relative to the observer**, up to sign. For speeds $0,1,3,7$, the difference $7-3=4$ is missing. At $t=1/4$, runners 3 and 7 coincide while the observer is a full quarter lap from the nearest runner. The smallest gap on the track is zero, yet the observer is lonely.
-
-### An exact check for speeds 0, 1, 2, and 3
-
-At $t=1/4$, the three other runners have traveled $1/4$, $1/2$, and $3/4$ of a lap. The last runner is only a quarter lap away in the opposite direction.
-
-```python
-from fractions import Fraction
-
-speeds = (1, 2, 3)
-t = Fraction(1, 4)
-positions = [(v * t) % 1 for v in speeds]
-distances = [min(x, 1 - x) for x in positions]
-assert min(distances) == Fraction(1, 4)
-```
-
-This exact calculation checks one time for one observer. The gap argument above gives the upper bound for every time and every size of this family.
-
-## How the project uses AI
-
-Prof. Hovden directs the research questions and priorities. AI tools help propose lemmas, look for counterexamples, draft proofs, and write verification code. A useful entry makes it possible for a reader to challenge the argument or reproduce the calculation.
-
-| Entry | What to look for |
+| Result | What it establishes |
 | --- | --- |
-| Established result | A source, precise hypotheses, and an explanation of how the result applies. |
-| Proposed proof | The argument, its dependencies, any gaps, and the review status. |
-| Computation | The inputs, code, arithmetic used, and exact range of cases checked. |
-| Open question | A testable statement and the obstacle that remains. |
-
-Each entry should identify who or what checked it. An AI critique, a human review, and a machine-checked proof provide different kinds of evidence. Any formal verification should identify exactly which statement was checked.
-
-This introduction and its Python example were drafted with OpenAI Codex. The consecutive-speed example illustrates a classical bound and carries no claim of novelty.
-
-## Further reading
-
-Guillem Perarnau and Oriol Serra, *The Lonely Runner Conjecture turns 60* (2024, revised 2025), arXiv:2409.20160. This survey covers the history of the problem, its equivalent formulations, and open questions.
+| **Theorem A · Exact lonely times** | Identifies the intervals in a cycle when a runner meets a chosen separation threshold. |
+| **A′ · Isolated moments** | Extends the description to include times when the runner meets the threshold for just an instant. |
+| **Theorem B · First returns** | Determines the first return to loneliness in a family governed by two prime numbers. |
+| **Theorem C · Duration for doubling chains** | Gives a common formula for how long a runner is lonely across a family of speed lists built by successive doubling. |
+| **Theorem D · The sharp bound** | Identifies the unique pattern that attains the sharp bound for doubling chains and quantifies the gap to other patterns. |
+| **Proposition 1 · Removing speeds** | Gives the exact total time a runner is lonely after speeds are removed from an evenly spaced sequence. |
