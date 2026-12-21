@@ -1,8 +1,8 @@
 # The Hovden Lonely Runner Theorem Bank
 
-**A Directed AI Project**  
+**A Directed Mathematics AI Project**  
 Directed by **Prof. Robert Hovden**  
-Materials Science and Engineering · University of Michigan
+University of Michigan
 
 ## Project overview
 
