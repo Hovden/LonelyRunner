@@ -24,7 +24,7 @@ Fix one runner as the observer. In the observer’s frame the other velocities a
 
 $$
 L_\delta(V)=\lbrace t\in[0,1) : \min_{v\in V}\lVert vt\rVert\ge\delta\rbrace,\qquad
-\mu_\delta(V)=\operatorname{Leb}\bigl(L_\delta(V)\bigr).
+\mu_\delta(V)=\mathrm{Leb}\bigl(L_\delta(V)\bigr).
 $$
 
 At $\delta=1/N$, the conjecture asks whether $L_\delta(V)$ is nonempty. The theorem bank asks **where those times occur, how long they last, and how changing one speed can change the answer**.
@@ -40,40 +40,48 @@ Both observers become lonely. A test based only on positive duration would miss 
 
 ## Discoveries to date
 
-Prof. Hovden directs the mathematical questions. AI systems help explore speed sets, search for counterexamples, and examine proposed arguments. The results below describe the project’s work on integer speeds. They do not settle the full conjecture.
+Prof. Hovden directs the mathematical questions. AI systems help explore speed sets, search for counterexamples, and examine proposed arguments. The results below describe the project’s work on integer speeds. These comparisons describe what each cited paper establishes. A change in the question or in the speed family does not imply a stronger numerical bound.
 
 ### Theorem A and A′ · Exact intervals and isolated times
 
 **Theorem A** partitions the period at a prescribed threshold $\delta$ and identifies the intervals that contribute to $\mu_\delta(V)$. Write the endpoints of the disjoint components as $a_r,b_r$. The distinction between duration and existence is captured by
 
 $$
-\mu_\delta(V)=\sum_{r: a_r<b_r}(b_r-a_r),\qquad
-L_\delta(V)=\bigcup_{r: a_r\le b_r}[a_r,b_r].
+\mu_\delta(V)=\sum_{r}(b_r-a_r),\qquad
+L_\delta(V)=\bigcup_{r}[a_r,b_r].
 $$
 
 **A′** retains equality at the endpoints. A component with $a_r=b_r$ contributes a valid time even though it adds nothing to the sum. This is precisely what happens for $V=\lbrace 1,2\rbrace$ at $\delta=1/3$.
 
+**Earlier work.** The classical reduction in [Perarnau and Serra, §2, equation (4)](https://arxiv.org/html/2409.20160v3#S2) gives candidate times $t=\ell/(v_i+v_j)$ for maximum separation. [Zhang, Propositions 2.5–2.6](https://arxiv.org/html/2608.13599v3#S2.SS2) also gives exact open intervals for a progression with one speed removed. A and A′ treat the whole period for a prescribed threshold and keep track of isolated equality cases.
+
 ### Theorem B · First returns with two primes
 
-For distinct primes $p$ and $q$, Theorem B gives the first return windows in the project’s two-prime family. A window $[a_r,b_r]$ specifies both when the observer first qualifies in that part of the cycle and how long the separation persists. The total $\mu_\delta(V)$ alone cannot recover $a_r$ or $b_r$.
+[Rifford](https://arxiv.org/abs/2111.13688) bounds the wait for a first lonely time in terms of laps by the slowest moving runner, with results for $3\le N\le 6$ total runners. **Theorem B** asks a more specific question. For the family governed by two distinct primes $p,q$, it gives both endpoints $[a_r,b_r]$ of the first return windows. This determines the start and duration of each such window. The two results use different hypotheses.
 
 ### Theorem C · Duration for doubling chains
 
-Every positive integer speed has a unique form $v=2^j m$ with $m$ odd. For each odd $m$, write $S_m=\lbrace j\ge 0:2^jm\in V\rbrace$ for the exponents present in that chain. For example, the speeds $3,6,24$ give $S_3=\lbrace 0,1,3\rbrace$. Theorem C gives a uniform formula for $\mu_{1/N}(V)$ across the doubling-chain profiles studied in the project.
+Every positive integer speed has a unique form $v=2^j m$ with $m$ odd. For each odd $m$, write $S_m=\lbrace j\ge 0:2^jm\in V\rbrace$ for the exponents present in that chain. For example, the speeds $3,6,24$ give $S_3=\lbrace 0,1,3\rbrace$.
+
+**Earlier work.** [Barajas and Serra, as stated in Theorem 18 of the survey](https://arxiv.org/html/2409.20160v3#S7.SS3), guarantee at least one lonely time when the entire sorted list satisfies $v_{i+1}\ge 2v_i$. A doubling chain groups speeds with the same odd part. Different chains can interleave, so the two conditions differ. **Theorem C** gives a uniform formula for $\mu_{1/N}(V)$ across the doubling-chain profiles studied in the project.
 
 ### Theorem D · Sharp coefficient and uniqueness
 
-Which doubling pattern is extremal? Write $c(S)$ for the leading coefficient in the duration formula for an admissible profile $S$. Theorem D identifies the sharp value $c_{\ast}$ and the unique profile $S_{\ast}$ attaining it. It also bounds the gap $|c(S)-c_{\ast}|$ in terms of where $S$ first departs from the alternating pattern of $S_{\ast}$.
+**Which quantity is sharp?** [Zhang’s classification of one-entry changes](https://arxiv.org/abs/2608.13599) concerns tightness, meaning that the maximum separation equals $1/N$. Theorem D optimizes the leading coefficient of the duration in Theorem C’s family.
+
+Write $c(S)$ for the leading coefficient in the duration formula for an admissible profile $S$. Theorem D identifies the sharp value $c_{\ast}$ and the unique profile $S_{\ast}$ attaining it. It also bounds the gap $|c(S)-c_{\ast}|$ in terms of where $S$ first departs from the alternating pattern of $S_{\ast}$.
 
 ### Proposition 1 · Deletions from an arithmetic progression
 
-Start with $M$ equally spaced speeds and remove the labels in $D\subsetneq\lbrace 1,\ldots,M\rbrace$. For positive integer spacing $d$, the retained speeds and runner count are
+[Zhang, §2.2](https://arxiv.org/html/2608.13599v3#S2.SS2) computes the intervals left after **one deletion** from the speeds $1,\ldots,n-1$ at the fixed threshold $1/n$. [Hu and Jing, Lemma 3.3](https://arxiv.org/html/2610.23790v1#S3.Thmtheorem3) quantify overlaps between intervals from pairs of speeds.
 
-$$
-V_D=\lbrace dj:1\le j\le M, j\notin D\rbrace,\qquad N=M-|D|+1.
-$$
+**Proposition 1** gives the total duration for **an arbitrary set of deletions** from a progression. For integer spacing $d\ge 1$ and deleted labels $D\subsetneq\lbrace 1,\ldots,M\rbrace$, the remaining speeds are
 
-Proposition 1 gives an exact expression for $\mu_{1/N}(V_D)$ after arbitrary deletions. The threshold uses the surviving runners, including the observer, so changing $D$ can change both the speed set and the separation required.
+$
+V_D=\lbrace dj:1\le j\le M, j\notin D\rbrace.
+$
+
+The comparison concerns how many labels can be removed. The reference threshold matters because $1/(M+1)$ for the original progression and $1/(M-|D|+1)$ for the remaining runners differ whenever a speed is removed.
 
 ## Release plan
 
