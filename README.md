@@ -1,88 +1,120 @@
-# The Hovden Lonely Runner Theorem Bank
+# The Lonely Runner Conjecture
 
-**A Guided AI Mathematics Project**  
-Directed by **Prof. Robert Hovden**  
-University of Michigan
+**Fourier analysis, diffraction and the structure of integer speed sets**
 
-## The original problem
+Robert Hovden
 
-The [Lonely Runner Conjecture](https://arxiv.org/html/2409.20160v3#Thmtheorem1) asks whether every runner in a race eventually gets a moment alone. Its origins lie in [J. M. Wills’s 1968 paper on simultaneous Diophantine approximation](https://doi.org/10.1007/BF01362551).
+**[Four statement editions](#statement-editions)** · [Accelerations](papers/LR-02-vacancies-v0.2.2_stripped.pdf) · [Speed ratios](papers/LR-09-speed-ratios-v0.3.0_stripped.pdf) · [Duration](papers/LR-01-lonely-times-v0.2.2_stripped.pdf) · [Diffraction](papers/LR-03-diffraction-v0.2.2_stripped.pdf)
 
-Suppose $N \ge 2$ runners leave the same point on a circular track of circumference one. They move at distinct constant speeds $u_1,\ldots,u_N$. A runner is **lonely** when the shorter arc to every other runner is at least $1/N$ of a lap. With six runners, for instance, the chosen runner needs a clear sixth of a lap in both directions. The other five may be clustered together.
+How much can a diffraction pattern tell us about the instant a runner is alone?
 
-A full lap brings a runner back to the same position. So if two runners have traveled a difference of $x$ laps, their distance along the track is $\lVert x\rVert=\min_{m\in\mathbb Z}|x-m|$. The conjecture says
+Imagine $N$ runners starting together on a circular track of circumference one. They run at distinct constant speeds. Choose any one runner as the observer. The Lonely Runner Conjecture asks whether, at some time, every other runner is at least $1/N$ of a lap from that observer.
 
-$$
-\boxed{\displaystyle \forall i\in\lbrace 1,\ldots,N\rbrace\quad \exists t_i>0\quad \min_{j\ne i}\lVert (u_j-u_i)t_i\rVert\ge \frac{1}{N}.}
-$$
-
-The order of the quantifiers matters. Each runner gets their own time $t_i$. At that time, **all** the other runners must be far enough away from that runner at once. Checking each pair at a different time would miss the central difficulty.
-
-## From a moment to a measure
-
-Fix one runner as the observer. In the observer’s frame the other velocities are $u_j-u_i$. Reversing a sign leaves the circular distance unchanged. Here we study $k=N-1$ distinct positive integer relative speeds $V=\lbrace v_1,\ldots,v_k\rbrace$. The configuration repeats after one unit of time. For a separation threshold $0<\delta\le 1/2$, define the set of qualifying times and its total length by
+For commensurate relative speeds we can rescale time so the $k=N-1$ nonzero relative speeds $v_1,\ldots,v_k$ are integers. The condition becomes
 
 $$
-L_\delta(V)=\lbrace t\in[0,1) : \min_{v\in V}\lVert vt\rVert\ge\delta\rbrace,\qquad
-\mu_\delta(V)=\mathrm{Leb}\bigl(L_\delta(V)\bigr).
+\min_{1\leq j\leq k} \lVert v_j t\rVert \geq \frac{1}{N},
 $$
 
-At $\delta=1/N$, the conjecture asks whether $L_\delta(V)$ is nonempty. The theorem bank asks **where those times occur, how long they last, and how changing one speed can change the answer**.
+where the double bars denote distance to the nearest integer.
 
-Consider three runners, counting the observer. Changing the second relative speed from 2 to 3 changes the answer from two isolated instants to an entire interval.
+## Tao’s bounded-speed question
 
-| Relative speeds | Lonely times in one period | Total duration |
-| --- | --- | --- |
-| $V=\lbrace 1,2\rbrace$ | $\lbrace 1/3, 2/3\rbrace$ | $0$ |
-| $V=\lbrace 1,3\rbrace$ | $[4/9, 5/9]$ | $1/9$ |
+How far can the maximum speed grow with the number of runners while still guaranteeing a lonely time? [Terence Tao](https://arxiv.org/pdf/1701.02048#page=7) proved the bound $1.2k$ and proposed $2k$ as a target. Here $k$ counts the nonzero relative speeds, and $N=k+1$ includes the observer.
 
-Both observers become lonely. A test based only on positive duration would miss the first case.
+This question motivates the study of equality in this series. A lower bound on the duration of strict loneliness can certify a lonely time, but it misses cases where the threshold is attained only at isolated instants. These four papers do not claim a solution for all speeds up to $2k$ or a proof of the unrestricted conjecture.
 
-## Discoveries to date
+## A time can exist even when its duration is zero
 
-Prof. Hovden directs the mathematical questions. AI systems help explore speed sets, search for counterexamples, and examine proposed arguments. The results below describe the project’s work on integer speeds. These comparisons describe what each cited paper establishes. A change in the question or in the speed family does not imply a stronger numerical bound.
+For four runners with relative speeds $1,2,3$, the observer is lonely at exactly $t=1/4$ and $t=3/4$ in a unit period. At both instants the closest runner is exactly a quarter lap away. No open interval of time works. This distinction between a single contact and a positive duration matters throughout the series.
 
-### Theorem A and A′ · Exact intervals and isolated times
+## From motion to diffraction
 
-**Theorem A** partitions the period at a prescribed threshold $\delta$ and identifies the intervals that contribute to $\mu_\delta(V)$. Write the endpoints of the disjoint components as $a_r,b_r$. The distinction between duration and existence is captured by
+Give the observer velocity zero and include it in the signed velocity set $S$. At frequency $s$ the complex amplitude and intensity are
 
 $$
-\mu_\delta(V)=\sum_{r}(b_r-a_r),\qquad
-L_\delta(V)=\bigcup_{r}[a_r,b_r].
+U_S(s)=\sum_{v\in S} e^{2\pi i v s}, \qquad I_S(s)=|U_S(s)|^2.
 $$
 
-**A′** retains equality at the endpoints. A component with $a_r=b_r$ contributes a valid time even though it adds nothing to the sum. This is precisely what happens for $V=\lbrace 1,2\rbrace$ at $\delta=1/3$.
+Each term is a runner's position on the unit circle when $s=t$. The Fourier coefficients of the intensity count pairs of velocities with each difference. The observer's question singles out one runner. This series studies what survives that change of viewpoint, how arithmetic progressions organize the motion, and what changes when speeds are removed or replaced.
 
-**Earlier work.** The classical reduction in [Perarnau and Serra, §2, equation (4)](https://arxiv.org/html/2409.20160v3#S2) gives candidate times $t=\ell/(v_i+v_j)$ for maximum separation. [Zhang, Propositions 2.5–2.6](https://arxiv.org/html/2608.13599v3#S2.SS2) also gives exact open intervals for a progression with one speed removed. A and A′ treat the whole period for a prescribed threshold and keep track of isolated equality cases.
+A useful way to select Fourier orders is to average over equally spaced settings. For integer velocities and a positive integer $m$,
 
-### Theorem B · First returns with two primes
+$$
+\frac1m\sum_{h=0}^{m-1}U_S(h/m)=\#\{v\in S:m\mid v\}.
+$$
 
-[Rifford](https://arxiv.org/abs/2111.13688) bounds the wait for a first lonely time in terms of laps by the slowest moving runner, with results for $3\le N\le 6$ total runners. **Theorem B** asks a more specific question. For the family governed by two distinct primes $p,q$, it gives both endpoints $[a_r,b_r]$ of the first return windows. This determines the start and duration of each such window. The two results use different hypotheses.
+The terms that survive are exactly those whose orders are multiples of $m$. Suk Hyun Sung and Robert Hovden use this selection in a Bessel expansion in [*On Infinite Series of Bessel Functions of the First Kind*, Theorem 1, equation (1.1)](https://arxiv.org/abs/2211.01148). Their treatment motivated the use of periodic averaging here. The runner applications use finite character sums. Paper III gives an example in which the averages distinguish arrays that intensity alone cannot distinguish.
 
-### Theorem C · Duration for doubling chains
+## Statement editions
 
-Every positive integer speed has a unique form $v=2^j m$ with $m$ odd. For each odd $m$, write $S_m=\lbrace j\ge 0:2^jm\in V\rbrace$ for the exponents present in that chain. For example, the speeds $3,6,24$ give $S_3=\lbrace 0,1,3\rbrace$.
+Each PDF contains four pages of statements, context for the novelty claims and a description of what was verified. Proofs and the corresponding Lean sources are planned for the full editions. For integer speeds, $\beta$ denotes the fraction of a unit period when every distance is strictly greater than $1/N$.
 
-**Earlier work.** [Barajas and Serra, as stated in Theorem 18 of the survey](https://arxiv.org/html/2409.20160v3#S7.SS3), guarantee at least one lonely time when the entire sorted list satisfies $v_{i+1}\ge 2v_i$. A doubling chain groups speeds with the same odd part. Different chains can interleave, so the two conditions differ. **Theorem C** gives a uniform formula for $\mu_{1/N}(V)$ across the doubling-chain profiles studied in the project.
+| Paper | Question | Result | PDF |
+|---|---|---|---|
+| II | Which accelerations preserve equality? | A converse to the Goddyn–Wong criterion for two families of simultaneous changes in the faster half | [v0.2.2](papers/LR-02-vacancies-v0.2.2_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25672088) · [All versions](https://doi.org/10.5281/zenodo.25672087) |
+| IX | How much separation guarantees positive duration? | A constant numerator for common starts answers Problem 7 of Perarnau and Serra | [v0.3.0](papers/LR-09-speed-ratios-v0.3.0_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25672092) · [All versions](https://doi.org/10.5281/zenodo.25672091) |
+| I | How long is the observer strictly lonely? | Exact duration, isolated contacts and sharp limiting costs | [v0.2.2](papers/LR-01-lonely-times-v0.2.2_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25672094) · [All versions](https://doi.org/10.5281/zenodo.25672093) |
+| III | What does ordinary diffraction miss? | Equal intensities, disjoint lonely times and a calibrated reference | [v0.2.2](papers/LR-03-diffraction-v0.2.2_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25672096) · [All versions](https://doi.org/10.5281/zenodo.25672095) |
 
-### Theorem D · Sharp coefficient and uniqueness
+### II · A converse to the Goddyn–Wong acceleration theorem in the faster half
 
-**Which quantity is sharp?** [Zhang’s classification of one-entry changes](https://arxiv.org/abs/2608.13599) concerns tightness, meaning that the maximum separation equals $1/N$. Theorem D optimizes the leading coefficient of the duration in Theorem C’s family.
+Goddyn and Wong gave a sufficient condition for simultaneous accelerations in 2006. For a common multiplier and for independently chosen doubles and triples, our results give necessity throughout the faster half. The general primitive converse remains open here.
 
-Write $c(S)$ for the leading coefficient in the duration formula for an admissible profile $S$. Theorem D identifies the sharp value $c_{\ast}$ and the unique profile $S_{\ast}$ attaining it. It also bounds the gap $|c(S)-c_{\ast}|$ in terms of where $S$ first departs from the alternating pattern of $S_{\ast}$.
+**Which changes preserve the exact threshold?** Fix $N\ge3$ and retain the radius $1/N$ after any edits. Begin with $1,\ldots,N-1$. Remove a set $D$ of speeds from the faster half $[N/2,N)$ and insert at most $|D|$ speeds from $[N,2N]$. The best clearance is exactly $1/N$ precisely when the insertions are the doubles $2D$ and a divisibility test holds for every vacancy.
 
-### Proposition 1 · Deletions from an arithmetic progression
+For a common integer multiplier $r\ge2$ of any size, the test asks whether every integer $F$ in $N-d\le F<r(N-d)$ has a common factor greater than one with $d$, for each $d\in D$. At equality the only lonely times modulo one are the reduced fractions $a/N$. Otherwise strict duration is at least $1/[N^2(2N-1)]$ in the bounded problem and at least $N^{-3-o(1)}$ uniformly in the multiplier problem. The paper also gives an exact deletion formula and a sharp error estimate for arbitrary spacing.
 
-[Zhang, §2.2](https://arxiv.org/html/2608.13599v3#S2.SS2) computes the intervals left after **one deletion** from the speeds $1,\ldots,n-1$ at the fixed threshold $1/n$. [Hu and Jing, Lemma 3.3](https://arxiv.org/html/2610.23790v1#S3.Thmtheorem3) quantify overlaps between intervals from pairs of speeds.
+Independent doublings and triplings obey the same test with a separate multiplier at each vacancy. When the test fails, strict duration is at least $1/[3N(N-1)(N-2)]$. For a nonempty deletion set in the faster half with least element $d$, insert any set $Y$ of at most $|D|$ positive integers with $\sum_{y\in Y}1/y\le (N-d)/(32Nd)$. The paper proves $\beta\ge 1/(100N^3)$, even when $2|Y|=N$.
 
-**Proposition 1** gives the total duration for **an arbitrary set of deletions** from a progression. For integer spacing $d\ge 1$ and deleted labels $D\subsetneq\lbrace 1,\ldots,M\rbrace$, the remaining speeds are
+**Significance.** The same test works for independently chosen doubles and triples, including coincident images, by using the appropriate multiplier at each changed speed. In a separate insertion theorem the direct interval estimate loses its leading term when exactly half the runner count is inserted. Averaging equally spaced phases and counting coincidences between entries and exits restores a positive bound. Lean verifies Theorems 1, 2, 9 and 10, the deletion results and the sharpness limits. All 20 replay jobs passed.
 
-$
-V_D=\lbrace dj:1\le j\le M, j\notin D\rbrace.
-$
+[Alvarez’s candidate](https://github.com/Gusanidas/lonely-runner-classification/tree/b77cb0f06523976f3d42c71545c3163dce3c2b1d) includes uniform and mixed converses under $2r_d(N-d)<N$ at each change. The two families here remove that restriction.
 
-The comparison concerns how many labels can be removed. The reference threshold matters because $1/(M+1)$ for the original progression and $1/(M-|D|+1)$ for the remaining runners differ whenever a speed is removed.
+### IX · Speed concentration and strict lonely time
 
-## Release plan
+[Problem 7 of Perarnau and Serra](https://arxiv.org/pdf/2409.20160v3#page=35) asks for a sublogarithmic numerator in the successive speed ratio. **A constant suffices.** Let $N=k+1$ with $k\ge2$ and order the positive real speed magnitudes. For a common start there are explicit absolute constants $C_*,\eta>0$ such that
 
-The full theorem statements will appear soon, followed by the proofs. Code and research handoffs will follow much later.
+$$
+ v_{i+1}\ge(1+C_*/k)v_i
+ \quad\Longrightarrow\quad
+ \lim_{X\to\infty}\frac{|\{t\in[0,X]:\min_i\|v_i t\|>(1+\eta/4)/N\}|}{X}>\eta.
+$$
+
+For integer speeds a witness lies in $(0,1)$. The proof keeps the phase information at coincident rational centers. If the strict fraction is small, a single interval of fixed speed ratio contains more than half the population. The ratio condition prevents this for large lists. The constants are very large. Lean verifies the strict bound for every $k\ge2$ and permits small independent shifts of the initial phases. With one moving runner, the maximum clearance is exactly half a lap.
+
+Let $N=k+1\ge66$, $d=\lfloor5N/24\rfloor$, and take $k$ positive real relative speeds. If each successive ratio is at least
+
+$$
+\left(\frac{2000N}{\log N}\right)^{1/d},
+$$
+
+the observer is strictly lonely with lower time density at least $1/1000$. Starting phases are arbitrary. There are arbitrarily long interval lengths that work for every phase choice and every translation of the interval. A second test allows repeated speeds. Small density forces a band of comparable speeds in the sorted list.
+
+The proof averages one period of a newly added runner and bounds the motion of an earlier group. Lean verifies all six finite-delay results. These allow arbitrary phases and retain a logarithmic numerator. The separate common-start calculation uses the phases of retained rational centers to evaluate the exact second moment.
+
+### I · The Measure of Lonely Times for Integer Speeds
+
+**How much of a period is lonely?** A partition by reduced fractions and missing orders gives the exact duration at any speed height. A separate endpoint test finds isolated equality. A first-return estimate also gives an exact criterion under the paper’s two-prime hypotheses.
+
+Take the first $N-1$ speeds whose exponents of a prime $p$ belong to a chosen set containing zero. Let $r$ be the fewest replacements needed to reach a dilate of the consecutive list. The duration formula has error $O(\log^2(2+r)/N)$ even when both the prime and the exponent set vary.
+
+For positive omitted density, the even exponents uniquely minimize limiting duration per unit of omitted density. The minimum increases from $0.0494076442\ldots$ at two to $2-12/\pi^2$ in the limit. Keeping an initial segment of exponents approaches the sharp upper slope. When both $p$ and $r$ diverge, $N\beta/r$ tends to $2-12/\pi^2$.
+
+**Significance.** The paper connects the exact endpoint test to a quantitative estimate with two sharp limiting slopes in a structured family. Lean verifies Theorems A, A′ and B–E and Lemma 1. All eight computational checks passed.
+
+### III · Equal diffraction, different lonely times
+
+**Can diffraction identify a lonely time?** For every $N=9L$ with $L\ge2$, two arrays have identical intensity at every frequency and identical counts of every unmarked pattern of span less than $2L$. At span $2L$ a three-point pattern distinguishes them. Their lonely times are disjoint. One observer has only isolated contacts. The other has positive strict duration. The best clearance they can attain together is $1/(11L)$.
+
+Changing the observer’s scattering weight lets a single reading separate the two candidates at any known frequency within $1/(400N)$ of $1/N$. If the velocities are known, a first-arrival calculation recovers isolated contacts as well as intervals. The [order selection of Sung and Hovden](https://arxiv.org/pdf/2211.01148#page=2) gives averages of one and two for this pair when $m=N$.
+
+**Significance.** The construction shows what an unmarked diffraction pattern can miss and what an observer reference can recover. For the second array the strict fraction tends to a constant between $0.08036$ and $0.08042$ with error $O(\log(2L)/L)$. The paper also gives the full closed windows at arbitrary speed height, allowing individual exclusion radii. Lean verifies the six results and equation (2), including the limiting argument and numerical bounds. Ten computational checks passed.
+
+## Verification and authorship
+
+Lean 4.37.1 with Mathlib checks the stated formal results. The last page of each PDF identifies the results checked and the scope of the computational verification. A formal check does not establish priority, confirm that every sentence matches the formal statement or constitute peer review.
+
+Robert Hovden directed the research and proposed the diffraction viewpoint. Hovden continuously reviewed intermediate outputs and used them to prioritize new research goals. Codex (OpenAI) and Claude (Anthropic) assisted with research, computation, formal proofs, writing and critical review.
+
+Human review has been cursory. No proof has been validated by a human.
