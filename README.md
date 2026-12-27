@@ -4,7 +4,7 @@
 
 Robert Hovden
 
-**[Four statement editions](#statement-editions)** · [Accelerations](papers/LR-02-vacancies-v0.2.2_stripped.pdf) · [Speed ratios](papers/LR-09-speed-ratios-v0.3.0_stripped.pdf) · [Duration](papers/LR-01-lonely-times-v0.2.2_stripped.pdf) · [Diffraction](papers/LR-03-diffraction-v0.2.2_stripped.pdf)
+**[Five statement editions](#statement-editions)** · [Tao’s speed bound](papers/LR-08-prime-windows-v0.5.0_stripped.pdf) · [Accelerations](papers/LR-02-vacancies-v0.2.2_stripped.pdf) · [Speed ratios](papers/LR-09-speed-ratios-v0.3.0_stripped.pdf) · [Duration](papers/LR-01-lonely-times-v0.2.2_stripped.pdf) · [Diffraction](papers/LR-03-diffraction-v0.2.2_stripped.pdf)
 
 How much can a diffraction pattern tell us about the instant a runner is alone?
 
@@ -17,12 +17,6 @@ $$
 $$
 
 where the double bars denote distance to the nearest integer.
-
-## Tao’s bounded-speed question
-
-How far can the maximum speed grow with the number of runners while still guaranteeing a lonely time? [Terence Tao](https://arxiv.org/pdf/1701.02048#page=7) proved the bound $1.2k$ and proposed $2k$ as a target. Here $k$ counts the nonzero relative speeds, and $N=k+1$ includes the observer.
-
-This question motivates the study of equality in this series. A lower bound on the duration of strict loneliness can certify a lonely time, but it misses cases where the threshold is attained only at isolated instants. These four papers do not claim a solution for all speeds up to $2k$ or a proof of the unrestricted conjecture.
 
 ## A time can exist even when its duration is zero
 
@@ -41,21 +35,34 @@ Each term is a runner's position on the unit circle when $s=t$. The Fourier coef
 A useful way to select Fourier orders is to average over equally spaced settings. For integer velocities and a positive integer $m$,
 
 $$
-\frac1m\sum_{h=0}^{m-1}U_S(h/m)=\#\{v\in S:m\mid v\}.
+\frac{1}{m}\sum_{h=0}^{m-1}U_S(h/m)=\sum_{v\in S}\mathbf{1}_{m\mid v}.
 $$
 
-The terms that survive are exactly those whose orders are multiples of $m$. Suk Hyun Sung and Robert Hovden use this selection in a Bessel expansion in [*On Infinite Series of Bessel Functions of the First Kind*, Theorem 1, equation (1.1)](https://arxiv.org/abs/2211.01148). Their treatment motivated the use of periodic averaging here. The runner applications use finite character sums. Paper III gives an example in which the averages distinguish arrays that intensity alone cannot distinguish.
+The right side counts velocities divisible by $m$. Each contributes one to the average. The other terms cancel. Suk Hyun Sung and Robert Hovden use this selection in a Bessel expansion in [*On Infinite Series of Bessel Functions of the First Kind*, Theorem 1, equation (1.1)](https://arxiv.org/abs/2211.01148). Their treatment motivated the use of periodic averaging here. The runner applications use finite character sums. Paper III gives an example in which the averages distinguish arrays that intensity alone cannot distinguish.
 
 ## Statement editions
 
-Each PDF contains four pages of statements, context for the novelty claims and a description of what was verified. Proofs and the corresponding Lean sources are planned for the full editions. For integer speeds, $\beta$ denotes the fraction of a unit period when every distance is strictly greater than $1/N$.
+Each PDF gives the statements, novelty assessment and scope of verification. Paper VIII runs to three pages and the other editions to four. Proofs and the corresponding Lean sources are planned for the full editions. For integer speeds, $\beta$ denotes the fraction of a unit period when every distance is strictly greater than $1/N$.
 
 | Paper | Question | Result | PDF |
 |---|---|---|---|
+| VIII | Does a speed bound of $2k$ suffice? | Yes, through $2k+2$, with all equality cases and times | [v0.5.0](papers/LR-08-prime-windows-v0.5.0_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25676425) · [All versions](https://doi.org/10.5281/zenodo.25676424) |
 | II | Which accelerations preserve equality? | A converse to the Goddyn–Wong criterion for two families of simultaneous changes in the faster half | [v0.2.2](papers/LR-02-vacancies-v0.2.2_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25672088) · [All versions](https://doi.org/10.5281/zenodo.25672087) |
 | IX | How much separation guarantees positive duration? | A constant numerator for common starts answers Problem 7 of Perarnau and Serra | [v0.3.0](papers/LR-09-speed-ratios-v0.3.0_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25672092) · [All versions](https://doi.org/10.5281/zenodo.25672091) |
 | I | How long is the observer strictly lonely? | Exact duration, isolated contacts and sharp limiting costs | [v0.2.2](papers/LR-01-lonely-times-v0.2.2_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25672094) · [All versions](https://doi.org/10.5281/zenodo.25672093) |
 | III | What does ordinary diffraction miss? | Equal intensities, disjoint lonely times and a calibrated reference | [v0.2.2](papers/LR-03-diffraction-v0.2.2_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25672096) · [All versions](https://doi.org/10.5281/zenodo.25672095) |
+
+### VIII · Equality at twice the runner count
+
+Paper II starts with the speeds $1,2,\ldots,k$ and asks what happens when some runners speed up. Doubling a speed can take it as high as $2k$. This leads to a broader question. If we allow **any** $k$ positive integer speeds up to $2k$, must there always be a time when all $k$ runners are at least $1/(k+1)$ of a lap from the observer?
+
+[Terence Tao](https://arxiv.org/pdf/1701.02048#page=7) proved that a maximum speed of $1.2k$ suffices and proposed $2k$ as a target. The bound applies after expressing the relative speeds as integers and dividing out their common factor. For example, with three moving runners the target allows every choice of three speeds from 1 through 6.
+
+The example $1,2,3$ shows why equality matters even within this range. A test that guarantees a positive duration would miss both isolated lonely times. Paper I detects those contacts, and Paper II identifies families in which acceleration preserves equality.
+
+**[Paper VIII, page 2](papers/LR-08-prime-windows-v0.5.0_stripped.pdf#page=2), answers yes.** For one observer among $N=k+1$ runners, the bound extends to $2N=2k+2$. Theorem 7 and Corollary 8 classify the lists whose best clearance is exactly $1/N$ and give all their lonely times. Every other list under this bound attains at least $1/N+1/(4N^2)$. Lean checks the classification for every runner count, including repeated magnitudes. The unrestricted conjecture remains open.
+
+**Significance.** [Ren, Study H](https://zenodo.org/records/25183000) reports existence at a higher speed bound. Paper VIII identifies every equality case and its lonely times at height $2N$ for every runner count. We make no priority claim for existence at this height.
 
 ### II · A converse to the Goddyn–Wong acceleration theorem in the faster half
 
@@ -73,12 +80,12 @@ Independent doublings and triplings obey the same test with a separate multiplie
 
 ### IX · Speed concentration and strict lonely time
 
-[Problem 7 of Perarnau and Serra](https://arxiv.org/pdf/2409.20160v3#page=35) asks for a sublogarithmic numerator in the successive speed ratio. **A constant suffices.** Let $N=k+1$ with $k\ge2$ and order the positive real speed magnitudes. For a common start there are explicit absolute constants $C_*,\eta>0$ such that
+[Problem 7 of Perarnau and Serra](https://arxiv.org/pdf/2409.20160v3#page=35) asks for a sublogarithmic numerator in the successive speed ratio. **A constant suffices.** Let $N=k+1$ with $k\ge2$ and order the positive real speed magnitudes. For a common start there are explicit absolute constants $C_{\ast},\eta>0$ such that
 
 $$
- v_{i+1}\ge(1+C_*/k)v_i
+ v_{i+1}\ge(1+C_{\ast}/k)v_i
  \quad\Longrightarrow\quad
- \lim_{X\to\infty}\frac{|\{t\in[0,X]:\min_i\|v_i t\|>(1+\eta/4)/N\}|}{X}>\eta.
+ \lim_{X\to\infty}\frac{\lvert\lbrace t\in[0,X]:\min_i\lVert v_i t\rVert>(1+\eta/4)/N\rbrace\rvert}{X}>\eta.
 $$
 
 For integer speeds a witness lies in $(0,1)$. The proof keeps the phase information at coincident rational centers. If the strict fraction is small, a single interval of fixed speed ratio contains more than half the population. The ratio condition prevents this for large lists. The constants are very large. Lean verifies the strict bound for every $k\ge2$ and permits small independent shifts of the initial phases. With one moving runner, the maximum clearance is exactly half a lap.
