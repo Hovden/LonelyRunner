@@ -4,7 +4,7 @@
 
 Robert Hovden
 
-**[Five statement editions](#statement-editions)** · [Tao’s speed bound](papers/LR-08-prime-windows-v0.5.0_stripped.pdf) · [Accelerations](papers/LR-02-vacancies-v0.2.2_stripped.pdf) · [Speed ratios](papers/LR-09-speed-ratios-v0.3.0_stripped.pdf) · [Duration](papers/LR-01-lonely-times-v0.2.2_stripped.pdf) · [Diffraction](papers/LR-03-diffraction-v0.2.2_stripped.pdf)
+**[Paper IX · Full manuscript](papers/LR-09-speed-ratios-v0.3.1.pdf)** · [Lean proof](verification/LR-09-speed-ratios-v0.3.1-Lean.zip) · [All editions](#available-editions) · [Tao’s speed bound](papers/LR-08-prime-windows-v0.5.0_stripped.pdf) · [Accelerations](papers/LR-02-vacancies-v0.2.2_stripped.pdf) · [Duration](papers/LR-01-lonely-times-v0.2.2_stripped.pdf) · [Diffraction](papers/LR-03-diffraction-v0.2.2_stripped.pdf)
 
 How much can a diffraction pattern tell us about the instant a runner is alone?
 
@@ -40,15 +40,15 @@ $$
 
 The right side counts velocities divisible by $m$. Each contributes one to the average. The other terms cancel. Suk Hyun Sung and Robert Hovden use this selection in a Bessel expansion in [*On Infinite Series of Bessel Functions of the First Kind*, Theorem 1, equation (1.1)](https://arxiv.org/abs/2211.01148). Their treatment motivated the use of periodic averaging here. The runner applications use finite character sums. Paper III gives an example in which the averages distinguish arrays that intensity alone cannot distinguish.
 
-## Statement editions
+## Available editions
 
-Each PDF gives the statements, novelty assessment and scope of verification. Paper VIII runs to three pages and the other editions to four. Proofs and the corresponding Lean sources are planned for the full editions. For integer speeds, $\beta$ denotes the fraction of a unit period when every distance is strictly greater than $1/N$.
+**Paper IX includes the full proof and Lean sources.** Its original four-page statement remains available. Papers I, II, III and VIII are statements only. Each statement edition includes a novelty assessment and the scope of computational verification. For integer speeds, $\beta$ denotes the fraction of a unit period when every distance is strictly greater than $1/N$.
 
-| Paper | Question | Result | PDF |
+| Paper | Question | Result | Editions |
 |---|---|---|---|
 | VIII | Does a speed bound of $2k$ suffice? | Yes, through $2k+2$, with all equality cases and times | [v0.5.0](papers/LR-08-prime-windows-v0.5.0_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25676425) · [All versions](https://doi.org/10.5281/zenodo.25676424) |
 | II | Which accelerations preserve equality? | A converse to the Goddyn–Wong criterion for two families of simultaneous changes in the faster half | [v0.2.2](papers/LR-02-vacancies-v0.2.2_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25672088) · [All versions](https://doi.org/10.5281/zenodo.25672087) |
-| IX | How much separation guarantees positive duration? | A constant numerator for common starts answers Problem 7 of Perarnau and Serra | [v0.3.0](papers/LR-09-speed-ratios-v0.3.0_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25672092) · [All versions](https://doi.org/10.5281/zenodo.25672091) |
+| IX | How much separation guarantees positive duration? | A constant numerator for common starts answers Problem 7 of Perarnau and Serra | [Full PDF](papers/LR-09-speed-ratios-v0.3.1.pdf) · [Full DOI](https://doi.org/10.5281/zenodo.25776105) · [Lean ZIP](verification/LR-09-speed-ratios-v0.3.1-Lean.zip) · [Statement](papers/LR-09-speed-ratios-v0.3.0_stripped.pdf) · [Statement DOI](https://doi.org/10.5281/zenodo.25672092) · [All versions](https://doi.org/10.5281/zenodo.25672091) |
 | I | How long is the observer strictly lonely? | Exact duration, isolated contacts and sharp limiting costs | [v0.2.2](papers/LR-01-lonely-times-v0.2.2_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25672094) · [All versions](https://doi.org/10.5281/zenodo.25672093) |
 | III | What does ordinary diffraction miss? | Equal intensities, disjoint lonely times and a calibrated reference | [v0.2.2](papers/LR-03-diffraction-v0.2.2_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25672096) · [All versions](https://doi.org/10.5281/zenodo.25672095) |
 
@@ -80,25 +80,30 @@ Independent doublings and triplings obey the same test with a separate multiplie
 
 ### IX · Speed concentration and strict lonely time
 
-[Problem 7 of Perarnau and Serra](https://arxiv.org/pdf/2409.20160v3#page=35) asks for a sublogarithmic numerator in the successive speed ratio. **A constant suffices.** Let $N=k+1$ with $k\ge2$ and order the positive real speed magnitudes. For a common start there are explicit absolute constants $C_{\ast},\eta>0$ such that
+[Full manuscript](papers/LR-09-speed-ratios-v0.3.1.pdf) · [Original statement](papers/LR-09-speed-ratios-v0.3.0_stripped.pdf) · [Lean proof archive](verification/LR-09-speed-ratios-v0.3.1-Lean.zip) · [All versions](https://doi.org/10.5281/zenodo.25672091)
+
+[Perarnau and Serra’s Problem 7](https://arxiv.org/pdf/2409.20160v3#page=35) asks whether a smaller gap between successive speeds still guarantees a lonely time. Earlier results for $k$ moving runners and one observer used a sufficient ratio of the form $1+c\log(k)/k$ for large $k$. Can the numerator grow more slowly than $\log k$?
+
+**A constant suffices for a common start.** Let $N=k+1$ with $k\ge2$. Order the $k$ positive real magnitudes of the relative speeds. For explicit absolute constants $C_{\ast},\eta>0$, suppose that $v_{i+1}\ge(1+C_{\ast}/k)v_i$ for every $0\le i<k-1$. Then
 
 $$
- v_{i+1}\ge(1+C_{\ast}/k)v_i
- \quad\Longrightarrow\quad
- \lim_{X\to\infty}\frac{\lvert\lbrace t\in[0,X]:\min_i\lVert v_i t\rVert>(1+\eta/4)/N\rbrace\rvert}{X}>\eta.
+ \lim_{X\to\infty}
+ \frac{\lvert\lbrace t\in[0,X]:\min_i\lVert v_i t\rVert>(1+\eta/4)/N\rbrace\rvert}{X}>\eta.
 $$
 
-For integer speeds a witness lies in $(0,1)$. The proof keeps the phase information at coincident rational centers. If the strict fraction is small, a single interval of fixed speed ratio contains more than half the population. The ratio condition prevents this for large lists. The constants are very large. Lean verifies the strict bound for every $k\ge2$ and permits small independent shifts of the initial phases. With one moving runner, the maximum clearance is exactly half a lap.
+The observer therefore has more than the required clearance for a fraction of time bounded below independently of the number of runners. For integer speeds a witness lies in $(0,1)$. With one moving runner the best clearance is exactly half a lap.
 
-Let $N=k+1\ge66$, $d=\lfloor5N/24\rfloor$, and take $k$ positive real relative speeds. If each successive ratio is at least
+**Why it works.** Runners starting together can return to the observer at exactly the same time. In a group of collision intervals with the same center, the widest interval covers the others. [Page 8](papers/LR-09-speed-ratios-v0.3.1.pdf#page=8) illustrates this for speeds 1 and 2. Tracking these centers at two nearby times gives a concentration test. If the fraction of time with all distances strictly above $1/N$ is small, a band of fixed ratio must contain more than half the speeds. The growth condition rules out such a band for sufficiently long lists. The proof handles the shorter lists separately.
+
+**Scope.** The constants are extremely conservative. At radius $1/N$ the conclusion on duration still holds when each starting phase shifts by at most $\eta/(4N)$ of a lap. For arbitrary starting phases and $N\ge66$, a separate sufficient ratio
 
 $$
-\left(\frac{2000N}{\log N}\right)^{1/d},
+\left(\frac{2000N}{\log N}\right)^{1/\lfloor5N/24\rfloor}
 $$
 
-the observer is strictly lonely with lower time density at least $1/1000$. Starting phases are arbitrary. There are arbitrarily long interval lengths that work for every phase choice and every translation of the interval. A second test allows repeated speeds. Small density forces a band of comparable speeds in the sorted list.
+gives lower time density at least $1/1000$ at strict radius $1/N$. The unrestricted conjecture remains open.
 
-The proof averages one period of a newly added runner and bounds the motion of an earlier group. Lean verifies all six finite-delay results. These allow arbitrary phases and retain a logarithmic numerator. The separate common-start calculation uses the phases of retained rational centers to evaluate the exact second moment.
+**Verification.** The [table on page 19](papers/LR-09-speed-ratios-v0.3.1.pdf#page=19) links the printed claims to Lean. After extracting the archive, open `proofs/PaperIX.lean`. The theorem `PaperIX.problem7` gives the original closed inequality and proves that the numerator divided by $\log k$ tends to zero. The stronger duration statement is `PaperIX.main_result`. The archive contains 46 Lean source files and the project configuration with pinned dependencies. With Lean and Lake installed, run `lake exe cache get` and then `lake build PaperIX:elabArts` from the extracted directory.
 
 ### I · The Measure of Lonely Times for Integer Speeds
 
@@ -120,7 +125,7 @@ Changing the observer’s scattering weight lets a single reading separate the t
 
 ## Verification and authorship
 
-Lean 4.37.1 with Mathlib checks the stated formal results. The last page of each PDF identifies the results checked and the scope of the computational verification. A formal check does not establish priority, confirm that every sentence matches the formal statement or constitute peer review.
+Lean 4.37.1 with Mathlib checks the stated formal results. The verification section of each PDF identifies the results checked. For Paper IX, the complete archive was rebuilt and all 46 modules passed kernel replay. A formal check does not establish priority, confirm that every sentence matches the formal statement or constitute peer review.
 
 Robert Hovden directed the research and proposed the diffraction viewpoint. Hovden continuously reviewed intermediate outputs and used them to prioritize new research goals. Codex (OpenAI) and Claude (Anthropic) assisted with research, computation, formal proofs, writing and critical review.
 
