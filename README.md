@@ -2,13 +2,27 @@
 
 **Fourier analysis, diffraction and the structure of integer speed sets**
 
-Robert Hovden
+[Robert Hovden](https://roberthovden.com/)
 
-**[Paper IX · Full manuscript](papers/LR-09-speed-ratios-v0.3.1.pdf)** · [Lean proof](verification/LR-09-speed-ratios-v0.3.1-Lean.zip) · [All editions](#available-editions) · [Tao’s speed bound](papers/LR-08-prime-windows-v0.5.0_stripped.pdf) · [Accelerations](papers/LR-02-vacancies-v0.2.2_stripped.pdf) · [Duration](papers/LR-01-lonely-times-v0.2.2_stripped.pdf) · [Diffraction](papers/LR-03-diffraction-v0.2.2_stripped.pdf)
+**[Paper X · Subexponential speed bound](papers/LR-10-polynomial-majority-v0.6.0_stripped.pdf)** · **[Paper IX · Full manuscript](papers/LR-09-speed-ratios-v0.3.1.pdf)** · [Lean proof](verification/LR-09-speed-ratios-v0.3.1-Lean.zip) · [All editions](#available-editions) · [Tao’s speed bound](papers/LR-08-prime-windows-v0.5.0_stripped.pdf) · [Accelerations](papers/LR-02-vacancies-v0.2.2_stripped.pdf) · [Duration](papers/LR-01-lonely-times-v0.2.2_stripped.pdf) · [Diffraction](papers/LR-03-diffraction-v0.2.2_stripped.pdf)
 
 How much can a diffraction pattern tell us about the instant a runner is alone?
 
 Imagine $N$ runners starting together on a circular track of circumference one. They run at distinct constant speeds. Choose any one runner as the observer. The Lonely Runner Conjecture asks whether, at some time, every other runner is at least $1/N$ of a lap from that observer.
+
+[Jörg M. Wills](https://doi.org/10.1007/BF01362551) posed the conjecture in 1968 as a problem in Diophantine approximation, and [Thomas W. Cusick](https://doi.org/10.1007/BF01832623) gave it a geometric formulation in 1973.
+
+## A subexponential speed bound for testing the Lonely Runner Conjecture
+
+[Terence Tao](https://arxiv.org/pdf/1701.02048v4#page=6) showed that the conjecture can be checked up to any fixed number of runners by testing finitely many integer speed lists. [Romanos Diogenes Malikiosis, Francisco Santos and Matthias Schymura](https://arxiv.org/pdf/2411.06903v2#page=3) reduced the speed bound for a first counterexample to $N^{O(N)}$.
+
+**[Paper X](papers/LR-10-polynomial-majority-v0.6.0_stripped.pdf) brings that bound below every fixed exponential.** Even without assuming any smaller cases, a failure at a sufficiently large $N$ forces a failure at some $M$ with $N/3 < M \le N$, where all $M-1$ relative speeds are positive integers at most $\exp(C(M\log M)^{2/3})$.
+
+This rules out the possibility that counterexamples persist at arbitrarily large runner counts but occur only at exponentially large speeds. The conjecture itself remains open.
+
+The sharper count in [Theorem 11](papers/LR-10-polynomial-majority-v0.6.0_stripped.pdf#page=3) is $(1/2+c)N < M \le N$ for an absolute $c>0$. The new race may have different speeds. The constants and the threshold for sufficiently large $N$ are implicit.
+
+## The observer’s test
 
 For commensurate relative speeds we can rescale time so the $k=N-1$ nonzero relative speeds $v_1,\ldots,v_k$ are integers. The condition becomes
 
@@ -38,19 +52,34 @@ $$
 \frac{1}{m}\sum_{h=0}^{m-1}U_S(h/m)=\sum_{v\in S}\mathbf{1}_{m\mid v}.
 $$
 
-The right side counts velocities divisible by $m$. Each contributes one to the average. The other terms cancel. Suk Hyun Sung and Robert Hovden use this selection in a Bessel expansion in [*On Infinite Series of Bessel Functions of the First Kind*, Theorem 1, equation (1.1)](https://arxiv.org/abs/2211.01148). Their treatment motivated the use of periodic averaging here. The runner applications use finite character sums. Paper III gives an example in which the averages distinguish arrays that intensity alone cannot distinguish.
+The right side counts velocities divisible by $m$. Each contributes one to the average. The other terms cancel. Suk Hyun Sung and Robert Hovden use this selection in a Bessel expansion in [*On Infinite Series of Bessel Functions of the First Kind*, Theorem 1, equation (1.1)](https://arxiv.org/abs/2211.01148v1). Their treatment motivated the use of periodic averaging here. The runner applications use finite character sums. Paper III gives an example in which the averages distinguish arrays that intensity alone cannot distinguish.
 
 ## Available editions
 
-**Paper IX includes the full proof and Lean sources.** Its original four-page statement remains available. Papers I, II, III and VIII are statements only. Each statement edition includes a novelty assessment and the scope of computational verification. For integer speeds, $\beta$ denotes the fraction of a unit period when every distance is strictly greater than $1/N$.
+**Paper IX includes the full proof and Lean sources.** Its original four-page statement remains available. Papers I, II, III, VIII and X have complete Lean proofs. Their statement editions are public and their full proofs remain private. Each statement edition includes a novelty assessment and the scope of computational verification. For integer speeds, $\beta$ denotes the fraction of a unit period when every distance is strictly greater than $1/N$.
 
 | Paper | Question | Result | Editions |
 |---|---|---|---|
+| X | How far must we search for a counterexample? | A subexponential speed bound at comparable counts and an exact test for isolated equality | [v0.6.0](papers/LR-10-polynomial-majority-v0.6.0_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25805849) · [All versions](https://doi.org/10.5281/zenodo.25805848) |
 | VIII | Does a speed bound of $2k$ suffice? | Yes, through $2k+2$, with all equality cases and times | [v0.5.0](papers/LR-08-prime-windows-v0.5.0_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25676425) · [All versions](https://doi.org/10.5281/zenodo.25676424) |
 | II | Which accelerations preserve equality? | A converse to the Goddyn–Wong criterion for two families of simultaneous changes in the faster half | [v0.2.2](papers/LR-02-vacancies-v0.2.2_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25672088) · [All versions](https://doi.org/10.5281/zenodo.25672087) |
 | IX | How much separation guarantees positive duration? | A constant numerator for common starts answers Problem 7 of Perarnau and Serra | [Full PDF](papers/LR-09-speed-ratios-v0.3.1.pdf) · [Full DOI](https://doi.org/10.5281/zenodo.25776105) · [Lean ZIP](verification/LR-09-speed-ratios-v0.3.1-Lean.zip) · [Statement](papers/LR-09-speed-ratios-v0.3.0_stripped.pdf) · [Statement DOI](https://doi.org/10.5281/zenodo.25672092) · [All versions](https://doi.org/10.5281/zenodo.25672091) |
 | I | How long is the observer strictly lonely? | Exact duration, isolated contacts and sharp limiting costs | [v0.2.2](papers/LR-01-lonely-times-v0.2.2_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25672094) · [All versions](https://doi.org/10.5281/zenodo.25672093) |
 | III | What does ordinary diffraction miss? | Equal intensities, disjoint lonely times and a calibrated reference | [v0.2.2](papers/LR-03-diffraction-v0.2.2_stripped.pdf) · [Edition DOI](https://doi.org/10.5281/zenodo.25672096) · [All versions](https://doi.org/10.5281/zenodo.25672095) |
+
+### X · A majority progression and least clearance in the lonely runner problem
+
+**Which race does the bound apply to?** At a sufficiently large first failure, [Corollary 3](papers/LR-10-polynomial-majority-v0.6.0_stripped.pdf#page=1) bounds every counterexample after rescaling to positive integer speed magnitudes with greatest common divisor one. Without any assumption on smaller races, [Theorem 11](papers/LR-10-polynomial-majority-v0.6.0_stripped.pdf#page=3) gives a possibly different race at a count $M$ greater than half of $N$. [Theorem 10](papers/LR-10-polynomial-majority-v0.6.0_stripped.pdf#page=3) tests $N$ itself using a larger bound on the product of the speeds.
+
+**Why a progression?** Paper IX places a majority of the speeds in a band of bounded ratio when strict lonely time is rare. [Theorem 1](papers/LR-10-polynomial-majority-v0.6.0_stripped.pdf#page=1) goes further for integer speeds. It places more than $(1/2+c)N$ distinct speed magnitudes among the first $N^A$ multiples of a single positive integer, for absolute $c,A>0$ and sufficiently large $N$. For any prescribed positive tolerance, sufficiently small strict duration guarantees that this majority alone still has strict duration below the tolerance at $1/N$.
+
+**How accurately can one search?** Write $L_N$ for the least possible best clearance among all races with $N$ runners. [Theorem 2](papers/LR-10-polynomial-majority-v0.6.0_stripped.pdf#page=1) bounds speeds in terms of the gap below $L_{N-1}$. [Theorem 8](papers/LR-10-polynomial-majority-v0.6.0_stripped.pdf#page=2) uses bounded integer lists to approximate $L_N$ to within $\Delta/N^2$ for $0<\Delta\le 1$. [Theorem 12](papers/LR-10-polynomial-majority-v0.6.0_stripped.pdf#page=3) detects even isolated equality by a finite Fourier sum.
+
+**What if the speeds are given?** [Beck, Hoşten and Schymura](https://arxiv.org/abs/1606.01783v4) describe clearance using integer lap counts. Suppose $101t=j+x$ with $j$ an integer and $0\le x<1$. At speeds $101,202,303$ the lap counts are $j$, $2j+\lfloor 2x\rfloor$ and $3j+\lfloor 3x\rfloor$. One integer and a choice of phase interval determine all three. [Theorem 13](papers/LR-10-polynomial-majority-v0.6.0_stripped.pdf#page=4) uses this idea to reduce the large-$N$ decision problem to fewer than $N/2$ integer variables per system. It also allows unequal clearance requirements on the two sides of the observer for each speed.
+
+For an explicit list of positive integer speeds generated by a fixed number of steps with polynomially bounded integer coefficients, the reduction and [Lenstra’s theorem](https://doi.org/10.1287/moor.8.4.538) give a polynomial-time algorithm for the exact optimum and an attaining time, even when the steps are unknown. A majority on one progression can leave linearly many exceptions. This argument gives no polynomial running time for arbitrary speed lists.
+
+Lean checked the formal statements of all thirteen results across 1,229 project modules. Six local proof checkers accepted the same export of all 6,681 named project theorems and their dependencies. The running-time argument uses an external theorem and is outside that verification.
 
 ### VIII · Equality at twice the runner count
 
@@ -119,7 +148,7 @@ For positive omitted density, the even exponents uniquely minimize limiting dura
 
 **Can diffraction identify a lonely time?** For every $N=9L$ with $L\ge2$, two arrays have identical intensity at every frequency and identical counts of every unmarked pattern of span less than $2L$. At span $2L$ a three-point pattern distinguishes them. Their lonely times are disjoint. One observer has only isolated contacts. The other has positive strict duration. The best clearance they can attain together is $1/(11L)$.
 
-Changing the observer’s scattering weight lets a single reading separate the two candidates at any known frequency within $1/(400N)$ of $1/N$. If the velocities are known, a first-arrival calculation recovers isolated contacts as well as intervals. The [order selection of Sung and Hovden](https://arxiv.org/pdf/2211.01148#page=2) gives averages of one and two for this pair when $m=N$.
+Changing the observer’s scattering weight lets a single reading separate the two candidates at any known frequency within $1/(400N)$ of $1/N$. If the velocities are known, a first-arrival calculation recovers isolated contacts as well as intervals. The [order selection of Sung and Hovden](https://arxiv.org/pdf/2211.01148v1#page=2) gives averages of one and two for this pair when $m=N$.
 
 **Significance.** The construction shows what an unmarked diffraction pattern can miss and what an observer reference can recover. For the second array the strict fraction tends to a constant between $0.08036$ and $0.08042$ with error $O(\log(2L)/L)$. The paper also gives the full closed windows at arbitrary speed height, allowing individual exclusion radii. Lean verifies the six results and equation (2), including the limiting argument and numerical bounds. Ten computational checks passed.
 
@@ -127,6 +156,6 @@ Changing the observer’s scattering weight lets a single reading separate the t
 
 Lean 4.37.1 with Mathlib checks the stated formal results. The verification section of each PDF identifies the results checked. For Paper IX, the complete archive was rebuilt and all 46 modules passed kernel replay. A formal check does not establish priority, confirm that every sentence matches the formal statement or constitute peer review.
 
-Robert Hovden directed the research and proposed the diffraction viewpoint. Hovden continuously reviewed intermediate outputs and used them to prioritize new research goals. Codex (OpenAI) and Claude (Anthropic) assisted with research, computation, formal proofs, writing and critical review.
+[Robert Hovden](https://roberthovden.com/) directed the research and proposed the diffraction viewpoint. Hovden continuously reviewed intermediate outputs and used them to prioritize new research goals. Codex (OpenAI) and Claude (Anthropic) assisted with research, computation, formal proofs, writing and critical review.
 
 Human review has been cursory. No proof has been validated by a human.
